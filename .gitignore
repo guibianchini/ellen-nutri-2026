@@ -1,0 +1,97 @@
+# =====================================================
+# .gitignore - Ellen Pessoa Nutricionista
+# Projeto Landing Page (HTML/CSS/JS Puro)
+# =====================================================
+
+# -----------------------------------------------------
+# Arquivos do Sistema Operacional
+# -----------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# -----------------------------------------------------
+# IDEs e Editores
+# -----------------------------------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# -----------------------------------------------------
+# Arquivos de Ambiente e Configuração Local
+# -----------------------------------------------------
+.env
+.env.local
+.env.development
+.env.production
+*.local
+config.local.js
+
+# -----------------------------------------------------
+# Logs e Cache
+# -----------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.cache/
+*.cache
+
+# -----------------------------------------------------
+# Arquivos Temporários
+# -----------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# -----------------------------------------------------
+# Arquivos de Build (caso use ferramentas no futuro)
+# -----------------------------------------------------
+dist/
+build/
+out/
+node_modules/
+.npm/
+.yarn/
+
+# -----------------------------------------------------
+# Arquivos de Imagem Originais/Editáveis
+# -----------------------------------------------------
+*.psd
+*.ai
+*.sketch
+*.fig
+*.xd
+/originais/
+/design-files/
+
+# -----------------------------------------------------
+# Arquivos Compactados
+# -----------------------------------------------------
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# -----------------------------------------------------
+# Outros
+# -----------------------------------------------------
+.htaccess.local
+*.map
+.netlify/
+.vercel/
