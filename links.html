@@ -237,8 +237,8 @@
         alt="Ellen Pessoa - Nutricionista" 
         class="profile__image"
       >
-      <h1 class="profile__name">Ellen Pessoa</h1>
-      <p class="profile__title">Nutricionista</p>
+      <h1 class="profile__name" data-config="nome">Ellen Pessoa</h1>
+      <h1 class="profile__title" data-config="profissao">Nutricionista</h1>
       <p class="profile__bio">Emagrecimento saudável com estratégia prática e resultados duradouros ✨</p>
     </header>
     
@@ -261,11 +261,11 @@
       </a>
       
       <!-- E-book ou Material -->
-      <a href="#" class="link-item">
+      <a href="#" class="link-item" data-config="material-link">
         <svg class="link-item__icon" fill="currentColor" viewBox="0 0 24 24">
           <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
         </svg>
-        [INSERIR MATERIAL GRATUITO]
+        <span data-config="material-titulo">[INSERIR MATERIAL GRATUITO]</span>
       </a>
       
       <!-- Depoimentos -->
@@ -302,10 +302,14 @@
     <!-- Footer -->
     <footer class="links-footer">
       <p class="links-footer__text">
-        © 2025 Ellen Pessoa Nutricionista<br>
-        CRN [INSERIR NÚMERO]
+        <span data-config="copyright">© 2025 Ellen Pessoa Nutricionista</span><br>
+        <span data-config="crn-links">CRN [INSERIR NÚMERO]</span>
       </p>
     </footer>
   </div>
+  
+  <!-- Configurações -->
+  <script src="config.js"></script>
+  <script src="config-loader.js"></script>
 </body>
 </html>

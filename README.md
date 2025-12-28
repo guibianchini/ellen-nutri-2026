@@ -9,10 +9,64 @@ Landing page profissional para a nutricionista Ellen Pessoa, focada em conversã
 
 ---
 
+## 🚀 Início Rápido
+
+### 1️⃣ Configurar Dados Pessoais
+
+**IMPORTANTE:** Antes de publicar o site, configure todos os dados no arquivo **`config.js`**:
+
+```bash
+# Abra o arquivo config.js e preencha todos os campos marcados com [PREENCHER]
+```
+
+📖 **Leia o guia completo:** [`CONFIG-INSTRUCOES.md`](CONFIG-INSTRUCOES.md)
+
+✅ **Checklist rápido:**
+- [ ] CRN (número e região)
+- [ ] Telefone/WhatsApp
+- [ ] Email e localização
+- [ ] URLs e Instagram
+- [ ] Nomes dos depoimentos
+
+### 2️⃣ Adicionar Imagens
+
+Crie a estrutura de pastas e adicione as imagens:
+
+```
+images/
+├── logo/
+│   └── ellenpessoa-nutri.svg
+├── icons/
+│   ├── favicon-32x32.png
+│   ├── favicon-16x16.png
+│   ├── apple-touch-icon.png
+│   └── instagram-placeholder.jpg
+├── hero/
+│   ├── ellen-pessoa-hero.jpg
+│   └── ellen-pessoa-sobre.jpg
+└── depoimentos/
+    ├── avatar-1.jpg
+    ├── avatar-2.jpg
+    ├── avatar-3.jpg
+    ├── depoimento-1.jpg
+    ├── depoimento-2.jpg
+    └── depoimento-3.jpg
+```
+
+### 3️⃣ Abrir no Navegador
+
+```bash
+# Basta abrir o index.html em qualquer navegador
+# Não precisa de servidor local!
+```
+
+---
+
 ## 📋 Sobre o Projeto
 
 Landing page moderna e responsiva para a nutricionista Ellen Pessoa, desenvolvida com foco em:
 
+- **Configuração Centralizada:** Sistema inteligente que centraliza TODOS os dados em um único arquivo
 - **Conversão:** CTAs estratégicos para agendamento via WhatsApp
 - **Performance:** Código otimizado, sem dependências externas
 - **SEO:** Meta tags otimizadas para buscadores
@@ -34,6 +88,68 @@ Landing page moderna e responsiva para a nutricionista Ellen Pessoa, desenvolvid
 - Sem bibliotecas CSS (Bootstrap, Tailwind)
 - Sem jQuery
 - Sem build tools
+
+---
+
+## ⚙️ Sistema de Configuração Centralizada
+
+### 🎯 O Problema Resolvido
+
+Ao invés de buscar e editar dados espalhados por múltiplos arquivos HTML, **TUDO está centralizado em um único arquivo JavaScript**.
+
+### 📦 Arquivos do Sistema
+
+```
+config.js              → Todas as configurações (dados pessoais, contatos, URLs, etc)
+config-loader.js       → Aplica automaticamente as configs no HTML
+CONFIG-INSTRUCOES.md   → Guia completo de uso
+```
+
+### ✨ O Que É Gerenciado
+
+- ✅ **Dados Pessoais:** Nome, CRN, especialização, anos de experiência
+- ✅ **Contato:** Telefone, WhatsApp, email, localização
+- ✅ **URLs:** Site, Instagram, imagens de compartilhamento
+- ✅ **Depoimentos:** Nomes, resultados, textos, avatares (3 depoimentos)
+- ✅ **Estatísticas:** Total de pacientes, social proof
+- ✅ **Materiais:** E-book ou guia gratuito
+- ✅ **Meta Tags:** Open Graph, Twitter Cards, Canonical
+- ✅ **Links:** WhatsApp com mensagem personalizada, Instagram
+
+### 🚀 Como Funciona
+
+1. **Edite apenas o `config.js`:**
+```javascript
+const CONFIG = {
+  personal: {
+    crn: { numero: '123456', regiao: 'SP' },
+    anosExperiencia: 10
+  },
+  contato: {
+    telefone: { numero: '11987654321' },
+    email: 'contato@ellenpessoa.com.br'
+  }
+  // ... todos os outros dados
+}
+```
+
+2. **O sistema aplica automaticamente** em todo o HTML!
+
+3. **Validação integrada:**
+```javascript
+CONFIG.validar(); // Verifica campos pendentes
+```
+
+### 💡 Vantagens
+
+| Antes                         | Depois               |
+| ----------------------------- | -------------------- |
+| Editar 15+ lugares no HTML    | Editar 1 arquivo     |
+| Risco de esquecer algum lugar | Aplicação automática |
+| Duplicação de código          | Código reutilizável  |
+| Difícil manutenção            | Fácil atualização    |
+
+📖 **Documentação completa:** [`CONFIG-INSTRUCOES.md`](CONFIG-INSTRUCOES.md)
 
 ---
 

@@ -544,9 +544,10 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-md) var(--container-padding);
+  padding: var(--spacing-sm) var(--container-padding);
   max-width: var(--container-max-width);
   margin: 0 auto;
+  gap: var(--spacing-md);
 }
 
 /* Logo */
@@ -597,9 +598,12 @@ p {
   width: 100%;
 }
 
-/* CTA do Header */
+/* CTA do Header - Escondido no mobile */
 .header__cta {
   display: none;
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  white-space: nowrap;
 }
 
 /* Menu Mobile Toggle */
@@ -688,11 +692,11 @@ p {
    ===================================================== */
 
 .hero {
-  padding-top: calc(80px + var(--spacing-2xl));
+  padding-top: calc(70px + var(--spacing-xl));
   /* Header height + spacing */
-  padding-bottom: var(--spacing-3xl);
+  padding-bottom: var(--spacing-2xl);
   background-color: var(--color-background);
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   align-items: center;
 }
@@ -710,11 +714,11 @@ p {
 
 .hero__title {
   font-family: var(--font-secondary);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
   line-height: var(--line-height-tight);
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
 }
 
 .hero__title span {
@@ -722,17 +726,22 @@ p {
 }
 
 .hero__subtitle {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-base);
   color: var(--color-text-light);
-  margin-bottom: var(--spacing-xl);
-  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-lg);
+  line-height: var(--line-height-normal);
 }
 
 .hero__ctas {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-xl);
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.hero__ctas .btn {
+  width: 100%;
+  justify-content: center;
 }
 
 /* Social Proof */
@@ -748,11 +757,11 @@ p {
 }
 
 .hero__avatar {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--border-radius-full);
   border: 2px solid var(--color-background);
-  margin-left: -10px;
+  margin-left: -8px;
   object-fit: cover;
 }
 
@@ -774,12 +783,15 @@ p {
 .hero__image {
   order: 1;
   text-align: center;
+  width: 100%;
 }
 
 .hero__img {
-  max-width: 300px;
+  width: 100%;
+  max-width: 280px;
   margin: 0 auto;
-  border-radius: var(--border-radius-xl);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 /* =====================================================
@@ -1012,47 +1024,111 @@ p {
 
 .instagram__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-sm);
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  align-items: start;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 .instagram__item {
   position: relative;
-  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--border-radius-md);
-}
-
-.instagram__img {
+  border-radius: var(--border-radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-md);
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-normal);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
-.instagram__item:hover .instagram__img {
-  transform: scale(1.1);
+.instagram__item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
 }
 
-.instagram__overlay {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(160, 83, 89, 0.8);
+/* Estiliza o embed do Instagram */
+.instagram__item .instagram-media {
+  margin: 0 !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.instagram__item iframe {
+  border-radius: var(--border-radius-lg) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border: none !important;
+}
+
+/* Container do blockquote para manter proporção */
+.instagram__item blockquote {
+  width: 100% !important;
+  max-width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: var(--border-radius-lg) !important;
+}
+
+/* Fallback link estilizado antes do embed carregar */
+.instagram__item blockquote>a {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transition: opacity var(--transition-normal);
+  padding: 40px 20px;
+  text-decoration: none;
+  color: var(--color-text);
+  min-height: 280px;
+  background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+  transition: background var(--transition-normal);
 }
 
-.instagram__item:hover .instagram__overlay {
-  opacity: 1;
+.instagram__item blockquote>a:hover {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
 }
 
-.instagram__icon {
-  width: 30px;
-  height: 30px;
-  color: var(--color-white);
+.instagram__item blockquote>a svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.instagram__item blockquote>a span {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  color: var(--color-text-light);
+}
+
+/* Placeholder para posts não configurados */
+.instagram__item--placeholder {
+  background-color: var(--color-neutral-100);
+  cursor: default;
+  aspect-ratio: 1;
+  min-height: 300px;
+}
+
+.instagram__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  background: linear-gradient(135deg, var(--color-neutral-100) 0%, var(--color-neutral-200) 100%);
+}
+
+.instagram__placeholder-icon {
+  width: 50px;
+  height: 50px;
+  color: var(--color-neutral-400);
+  opacity: 0.5;
+}
+
+.instagram__placeholder-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-400);
 }
 
 .instagram__cta {
@@ -1083,10 +1159,18 @@ p {
   pointer-events: none;
 }
 
+.cta-final__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
 .cta-final__content {
   position: relative;
   z-index: 1;
   text-align: center;
+  order: 2;
 }
 
 .cta-final__title {
@@ -1104,6 +1188,19 @@ p {
   max-width: 500px;
   margin-left: auto;
   margin-right: auto;
+}
+
+.cta-final__image {
+  order: 1;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-final__img {
+  max-width: 550px;
+  height: auto;
+  border-radius: var(--border-radius-lg);
 }
 
 /* =====================================================
@@ -1472,32 +1569,46 @@ p {
 
   /* Instagram */
   .instagram__grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-md);
+    max-width: 100%;
   }
 
   /* CTA Final */
+  .cta-final__container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-3xl);
+  }
+
+  .cta-final__content {
+    text-align: left;
+    order: 1;
+    flex: 1;
+  }
+
   .cta-final__title {
-    font-size: var(--font-size-2xl);
+    font-size: var(--font-size-3xl);
+  }
+
+  .cta-final__text {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .cta-final__image {
+    order: 2;
+    flex-shrink: 0;
+  }
+
+  .cta-final__img {
+    max-width: 450px;
   }
 
   /* Footer */
   .footer__main {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .footer__brand,
-  .footer__links,
-  .footer__contact,
-  .footer__social {
-    text-align: left;
-  }
-
-  .footer__social-links {
-    justify-content: flex-start;
-  }
-
-  .footer__contact-item {
-    justify-content: flex-start;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
   }
 }
 
@@ -1526,6 +1637,12 @@ p {
   /* Depoimentos */
   .depoimentos__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Instagram */
+  .instagram__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
   }
 
   /* Footer */
