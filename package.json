@@ -1,0 +1,19 @@
+{
+  "name": "ellen-nutri-2026",
+  "version": "1.0.0",
+  "description": "Landing page para Ellen Pessoa Nutricionista",
+  "scripts": {
+    "build:css": "postcss styles/main.css -o styles/main.min.css",
+    "build": "npm run build:css",
+    "watch:css": "postcss styles/main.css -o styles/main.min.css --watch"
+  },
+  "devDependencies": {
+    "postcss": "^8.4.32",
+    "postcss-cli": "^11.0.0",
+    "postcss-import": "^16.0.0",
+    "cssnano": "^6.0.2"
+  },
+  "author": "Gui Bianchini",
+  "license": "UNLICENSED",
+  "private": true
+}
