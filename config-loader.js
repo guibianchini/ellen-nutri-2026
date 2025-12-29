@@ -34,6 +34,7 @@
     aplicarLinks();
     aplicarTextos();
     aplicarImagens();
+    aplicarServicos();
     aplicarDepoimentos();
     aplicarInstagramGrid();
     
@@ -48,13 +49,25 @@
   // =====================================================
   
   function aplicarMetaTags() {
+    // Título da página
+    document.title = CONFIG.seo.titulo;
+    
+    // Meta description
+    setMetaTag('name', 'description', CONFIG.seo.descricao);
+    setMetaTag('name', 'keywords', CONFIG.seo.keywords);
+    setMetaTag('name', 'author', CONFIG.seo.autor);
+    
     // Open Graph
     setMetaTag('property', 'og:url', CONFIG.urls.site);
-    setMetaTag('property', 'og:image', CONFIG.urls.imagemCompartilhamento);
+    setMetaTag('property', 'og:title', CONFIG.seo.titulo);
+    setMetaTag('property', 'og:description', CONFIG.seo.descricao);
+    setMetaTag('property', 'og:image', CONFIG.urls.site + '/' + CONFIG.urls.imagemCompartilhamento);
     
     // Twitter
     setMetaTag('name', 'twitter:url', CONFIG.urls.site);
-    setMetaTag('name', 'twitter:image', CONFIG.urls.imagemCompartilhamento);
+    setMetaTag('name', 'twitter:title', CONFIG.seo.titulo);
+    setMetaTag('name', 'twitter:description', CONFIG.seo.descricao);
+    setMetaTag('name', 'twitter:image', CONFIG.urls.site + '/' + CONFIG.urls.imagemCompartilhamento);
     
     // Canonical
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -114,6 +127,9 @@
       const config = el.getAttribute('data-config');
       
       switch(config) {
+        // =====================================================
+        // DADOS PESSOAIS
+        // =====================================================
         case 'nome':
           el.textContent = CONFIG.personal.nome;
           break;
@@ -123,13 +139,7 @@
           break;
           
         case 'crn':
-          el.textContent = CONFIG.getCRNCompleto();
-          break;
-          
         case 'crn-footer':
-          el.textContent = CONFIG.getCRNCompleto();
-          break;
-          
         case 'crn-links':
           el.textContent = CONFIG.getCRNCompleto();
           break;
@@ -139,20 +149,49 @@
             el.textContent = `Especialista em ${CONFIG.personal.especializacao}`;
           }
           break;
+        
+        // =====================================================
+        // HERO SECTION
+        // =====================================================
+        case 'hero-titulo':
+          el.innerHTML = CONFIG.textos.hero.titulo;
+          break;
+          
+        case 'hero-subtitulo':
+          el.textContent = CONFIG.textos.hero.subtitulo;
+          break;
+        
+        // =====================================================
+        // SOBRE SECTION
+        // =====================================================
+        case 'sobre-titulo':
+          el.textContent = CONFIG.textos.sobre.titulo;
+          break;
+          
+        case 'sobre-paragrafo1':
+          el.textContent = CONFIG.textos.sobre.paragrafo1;
+          break;
           
         case 'sobre-experiencia':
           if (!CONFIG.personal.anosExperiencia.toString().includes('[PREENCHER]')) {
-            el.innerHTML = el.innerHTML.replace(
-              /\[X\]/g,
-              CONFIG.personal.anosExperiencia
-            );
+            el.textContent = CONFIG.textos.sobre.paragrafo2();
           }
+          break;
+          
+        // =====================================================
+        // SOCIAL PROOF
+        // =====================================================
+        case 'social-proof-text':
+          el.innerHTML = CONFIG.socialProof.texto();
           break;
           
         case 'total-pacientes':
           el.textContent = `${CONFIG.estatisticas.totalPacientesFormatado} pacientes atendidos`;
           break;
-          
+        
+        // =====================================================
+        // CONTATO
+        // =====================================================
         case 'telefone':
           if (!CONFIG.contato.telefone.formatado.includes('[PREENCHER]')) {
             el.textContent = CONFIG.contato.telefone.formatado;
@@ -170,7 +209,10 @@
             el.textContent = CONFIG.getLocalizacao();
           }
           break;
-          
+        
+        // =====================================================
+        // MATERIAIS
+        // =====================================================
         case 'material-titulo':
           if (!CONFIG.materiais.ebookOuGuia.titulo.includes('[PREENCHER]')) {
             el.textContent = CONFIG.materiais.ebookOuGuia.titulo;
@@ -182,22 +224,57 @@
             el.href = CONFIG.materiais.ebookOuGuia.link;
           }
           break;
+        
+        // =====================================================
+        // FOOTER
+        // =====================================================
+        case 'footer-tagline':
+          el.textContent = CONFIG.textos.footer.tagline;
+          break;
           
         case 'copyright':
           el.textContent = CONFIG.textos.footer.copyright();
           break;
+        
+        // =====================================================
+        // HEADERS DAS SEÇÕES
+        // =====================================================
+        case 'servicos-titulo':
+          el.textContent = CONFIG.textos.servicos.titulo;
+          break;
+          
+        case 'servicos-subtitulo':
+          el.textContent = CONFIG.textos.servicos.subtitulo;
+          break;
+          
+        case 'depoimentos-titulo':
+          el.textContent = CONFIG.textos.depoimentos.titulo;
+          break;
+          
+        case 'depoimentos-subtitulo':
+          el.textContent = CONFIG.textos.depoimentos.subtitulo;
+          break;
+          
+        case 'instagram-titulo':
+          el.textContent = CONFIG.textos.instagram.titulo;
+          break;
+          
+        case 'instagram-subtitulo':
+          el.textContent = CONFIG.textos.instagram.subtitulo;
+          break;
+        
+        // =====================================================
+        // CTA FINAL
+        // =====================================================
+        case 'cta-titulo':
+          el.textContent = CONFIG.textos.ctaFinal.titulo;
+          break;
+          
+        case 'cta-subtitulo':
+          el.textContent = CONFIG.textos.ctaFinal.subtitulo;
+          break;
       }
     });
-    
-    // Social proof
-    aplicarSocialProof();
-  }
-  
-  function aplicarSocialProof() {
-    const proofText = document.querySelector('.hero__proof-text');
-    if (proofText) {
-      proofText.innerHTML = `<strong>${CONFIG.estatisticas.totalPacientesFormatado} pacientes</strong> já transformaram sua relação com a comida`;
-    }
   }
   
   // =====================================================
@@ -212,6 +289,24 @@
       const config = img.getAttribute('data-config');
       
       switch(config) {
+        case 'logo':
+          if (CONFIG.assets.logo) {
+            img.src = CONFIG.assets.logo;
+          }
+          break;
+          
+        case 'hero-imagem':
+          if (CONFIG.assets.hero && CONFIG.assets.hero.principal) {
+            img.src = CONFIG.assets.hero.principal;
+          }
+          break;
+          
+        case 'sobre-imagem':
+          if (CONFIG.assets.hero && CONFIG.assets.hero.sobre) {
+            img.src = CONFIG.assets.hero.sobre;
+          }
+          break;
+          
         case 'imagem-cta':
           if (CONFIG.assets.cta && CONFIG.assets.cta.imagem) {
             img.src = CONFIG.assets.cta.imagem;
@@ -236,42 +331,86 @@
   }
   
   // =====================================================
+  // SERVIÇOS
+  // =====================================================
+  
+  function aplicarServicos() {
+    const servicosGrid = document.querySelector('[data-config="servicos-grid"]');
+    
+    if (!servicosGrid || !CONFIG.servicos || CONFIG.servicos.length === 0) {
+      return;
+    }
+    
+    // Gera os cards de serviços dinamicamente
+    let html = '';
+    
+    CONFIG.servicos.forEach(servico => {
+      html += `
+        <article class="servico-card glass reveal">
+          <div class="servico-card__icon">
+            ${servico.icone}
+          </div>
+          <h3 class="servico-card__title">${servico.titulo}</h3>
+          <p class="servico-card__description">
+            ${servico.descricao}
+          </p>
+        </article>
+      `;
+    });
+    
+    servicosGrid.innerHTML = html;
+    
+    console.log('🛠️ Serviços: ' + CONFIG.servicos.length + ' carregados');
+  }
+  
+  // =====================================================
   // DEPOIMENTOS
   // =====================================================
   
   function aplicarDepoimentos() {
-    const depoimentoCards = document.querySelectorAll('.depoimento-card');
+    const depoimentosGrid = document.querySelector('[data-config="depoimentos-grid"]');
     
-    depoimentoCards.forEach((card, index) => {
-      if (CONFIG.depoimentos[index]) {
-        const depoimento = CONFIG.depoimentos[index];
-        
-        // Nome
-        const nomeEl = card.querySelector('.depoimento-card__name');
-        if (nomeEl) {
-          nomeEl.textContent = depoimento.nome;
-        }
-        
-        // Resultado
-        const resultadoEl = card.querySelector('.depoimento-card__result');
-        if (resultadoEl) {
-          resultadoEl.textContent = depoimento.resultado;
-        }
-        
-        // Texto do depoimento
-        const textoEl = card.querySelector('.depoimento-card__text');
-        if (textoEl) {
-          textoEl.textContent = `"${depoimento.texto}"`;
-        }
-        
-        // Avatar
-        const avatarEl = card.querySelector('.depoimento-card__avatar');
-        if (avatarEl) {
-          avatarEl.src = depoimento.avatar;
-          avatarEl.alt = `Foto de ${depoimento.nome}`;
-        }
-      }
+    if (!depoimentosGrid || !CONFIG.depoimentos || CONFIG.depoimentos.length === 0) {
+      return;
+    }
+    
+    // Gera os cards de depoimentos dinamicamente
+    let html = '';
+    
+    CONFIG.depoimentos.forEach(depoimento => {
+      // Gera as estrelas
+      const estrelas = gerarEstrelas(depoimento.estrelas || 5);
+      
+      html += `
+        <article class="depoimento-card reveal">
+          <div class="depoimento-card__stars">
+            ${estrelas}
+          </div>
+          <p class="depoimento-card__text">
+            "${depoimento.texto}"
+          </p>
+          <div class="depoimento-card__author">
+            <img src="${depoimento.avatar}" alt="Foto de ${depoimento.nome}" class="depoimento-card__avatar" loading="lazy">
+            <div class="depoimento-card__info">
+              <span class="depoimento-card__name">${depoimento.nome}</span>
+              <span class="depoimento-card__result">${depoimento.resultado}</span>
+            </div>
+          </div>
+        </article>
+      `;
     });
+    
+    depoimentosGrid.innerHTML = html;
+    
+    console.log('💬 Depoimentos: ' + CONFIG.depoimentos.length + ' carregados');
+  }
+  
+  /**
+   * Gera SVGs de estrelas para avaliação
+   */
+  function gerarEstrelas(quantidade) {
+    const estrelaSVG = '<svg class="depoimento-card__star" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+    return estrelaSVG.repeat(quantidade);
   }
   
   // =====================================================

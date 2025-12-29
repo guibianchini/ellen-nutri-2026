@@ -196,6 +196,23 @@ const CONFIG = {
         return `Com mais de ${CONFIG.personal.anosExperiencia} anos de experiência em nutrição clínica, meu foco é criar planos alimentares que se adaptem à sua realidade, respeitando suas preferências e rotina.`;
       }
     },
+    servicos: {
+      titulo: 'Como posso te ajudar',
+      subtitulo: 'Serviços pensados para diferentes objetivos — sempre com um plano realista e personalizado para você.'
+    },
+    depoimentos: {
+      titulo: 'O que dizem minhas pacientes',
+      subtitulo: 'Histórias reais de transformação e resultados duradouros.'
+    },
+    instagram: {
+      titulo: 'Acompanhe no Instagram',
+      subtitulo: 'Dicas, receitas e conteúdo sobre alimentação saudável.'
+    },
+    ctaFinal: {
+      titulo: 'Pronta para transformar sua alimentação?',
+      subtitulo: 'Agende sua consulta e dê o primeiro passo para uma vida mais saudável e equilibrada.',
+      botao: 'Agendar consulta no WhatsApp'
+    },
     footer: {
       tagline: 'Nutrição com estratégia e leveza para resultados que duram.',
       copyright: function() {
@@ -225,25 +242,25 @@ const CONFIG = {
       id: 1,
       titulo: 'Emagrecimento',
       descricao: 'Plano alimentar focado em perda de peso saudável e sustentável, sem dietas da moda ou restrições extremas.',
-      icone: 'check-circle'
+      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
     },
     {
       id: 2,
       titulo: 'Reeducação Alimentar',
       descricao: 'Transforme sua relação com a comida. Aprenda a fazer escolhas conscientes que duram a vida toda.',
-      icone: 'utensils'
+      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>'
     },
     {
       id: 3,
       titulo: 'Acompanhamento Contínuo',
       descricao: 'Suporte constante para ajustar seu plano conforme sua evolução e mudanças na rotina.',
-      icone: 'clipboard'
+      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>'
     },
     {
       id: 4,
       titulo: 'Consulta Online',
       descricao: 'Atendimento de qualidade onde você estiver. Consultas por videochamada com toda praticidade.',
-      icone: 'video'
+      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM14 13h-3v3H9v-3H6v-2h3V8h2v3h3v2z"/></svg>'
     }
   ]
   

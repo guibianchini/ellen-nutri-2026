@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
+  const mobileMenuClose = document.getElementById('mobileMenuClose');
   const mobileMenuLinks = document.querySelectorAll('.mobile-menu__link');
   const body = document.body;
   
@@ -58,6 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Event listeners do menu
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', toggleMenu);
+    
+    // Fecha menu ao clicar no botão X
+    if (mobileMenuClose) {
+      mobileMenuClose.addEventListener('click', closeMenu);
+    }
     
     // Fecha menu ao clicar em um link
     mobileMenuLinks.forEach(link => {

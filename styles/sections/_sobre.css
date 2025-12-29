@@ -1,0 +1,66 @@
+/* =====================================================
+   SOBRE SECTION
+   Arquivo: sections/_sobre.css
+   ===================================================== */
+
+.sobre {
+  background-color: var(--color-background-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Elemento decorativo solar */
+.sobre::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.sobre__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.sobre__image {
+  text-align: center;
+}
+
+.sobre__img {
+  max-width: 280px;
+  margin: 0 auto;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.sobre__content {
+  text-align: center;
+}
+
+.sobre__title {
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.sobre__text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-light);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Credenciais */
+.sobre__credentials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}

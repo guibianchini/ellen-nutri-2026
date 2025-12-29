@@ -1,0 +1,14 @@
+/* =====================================================
+   SERVIÇOS SECTION
+   Arquivo: sections/_servicos.css
+   ===================================================== */
+
+.servicos {
+  background-color: var(--color-background);
+}
+
+.servicos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+}

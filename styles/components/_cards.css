@@ -1,0 +1,140 @@
+/* =====================================================
+   CARDS
+   Arquivo: components/_cards.css
+   ===================================================== */
+
+/* =====================================================
+   CARD DE SERVIÇO
+   ===================================================== */
+
+.servico-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.servico-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.servico-card__icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-secondary);
+  border-radius: var(--border-radius-full);
+}
+
+.servico-card__icon svg {
+  width: 30px;
+  height: 30px;
+  color: var(--color-primary);
+}
+
+.servico-card__title {
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text);
+}
+
+.servico-card__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  line-height: var(--line-height-normal);
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   CARD DE DEPOIMENTO
+   ===================================================== */
+
+.depoimento-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.depoimento-card__stars {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.depoimento-card__star {
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+}
+
+.depoimento-card__text {
+  font-size: var(--font-size-base);
+  font-style: italic;
+  color: var(--color-text-light);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-lg);
+}
+
+.depoimento-card__author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.depoimento-card__avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--border-radius-full);
+  object-fit: cover;
+}
+
+.depoimento-card__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.depoimento-card__name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.depoimento-card__result {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+}
+
+/* =====================================================
+   CREDENCIAIS
+   ===================================================== */
+
+.credential {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.credential__icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-accent);
+}
+
+.credential__text {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
