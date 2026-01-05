@@ -1,14 +1,9 @@
 /* =====================================================
-   ELLEN PESSOA NUTRICIONISTA - CONFIGURAÇÕES
+   ELLEN PESSOA NUTRICIONISTA - CONFIGURAÇÕES REVISADAS
    Arquivo: config.js
    Descrição: Configurações centralizadas do site
+   Atualizado com base no questionário respondido
    ===================================================== */
-
-/**
- * IMPORTANTE: Preencha todos os campos marcados com [PREENCHER]
- * Este arquivo centraliza todas as informações do site para facilitar
- * a manutenção e atualização dos dados.
- */
 
 const CONFIG = {
   
@@ -51,7 +46,8 @@ const CONFIG = {
       estado: 'TO',
       completo: function() {
         return `${this.cidade}/${this.estado}`;
-      }
+      },
+      atendimento: 'Presencial e Online'
     }
   },
   
@@ -66,9 +62,6 @@ const CONFIG = {
       url: function() {
         return `https://instagram.com/${this.perfil}`;
       },
-      // Posts do Instagram para embed
-      // Para obter a URL: Abra o post no Instagram > Clique em "..." > "Copiar link"
-      // Suporta posts normais (/p/), reels (/reel/) e IGTV (/tv/)
       posts: [
         {
           id: 1,
@@ -106,25 +99,25 @@ const CONFIG = {
   depoimentos: [
     {
       id: 1,
-      nome: 'Maria Silva',
-      resultado: 'Perdeu 12kg em 6 meses',
-      texto: 'A Ellen mudou minha relação com a comida. Perdi 12kg sem passar fome e aprendi a comer de forma consciente. Recomendo demais!',
+      nome: 'Carla Mendes',
+      resultado: 'Perdeu 15kg - Corrida',
+      texto: 'Com o acompanhamento da Ellen consegui perder peso e melhorar meu desempenho nas corridas. O diferencial é o suporte em tempo real quando surgem dúvidas na rotina!',
       avatar: 'images/depoimentos/depoimento-1.jpg',
       estrelas: 5
     },
     {
       id: 2,
-      nome: 'Ana Costa',
-      resultado: 'Reeducação alimentar',
-      texto: 'Finalmente um plano que cabe na minha rotina corrida! A Ellen entende que cada pessoa é única e isso faz toda diferença.',
+      nome: 'Lucas Ferreira',
+      resultado: 'Performance na Corrida',
+      texto: 'Como corredor, precisava de um plano nutricional individualizado. A Ellen entendeu meus objetivos e criou estratégias que funcionam na prática.',
       avatar: 'images/depoimentos/depoimento-2.jpg',
       estrelas: 5
     },
     {
       id: 3,
-      nome: 'Juliana Mendes',
-      resultado: 'Perdeu 8kg - Online',
-      texto: 'Consulta online super prática! Mesmo morando longe, tenho todo o suporte que preciso. Resultados incríveis!',
+      nome: 'Juliana Costa',
+      resultado: 'Emagrecimento - Online',
+      texto: 'Atendimento online super completo! Mesmo morando em outro estado, tenho todo o acompanhamento e suporte que preciso entre as consultas.',
       avatar: 'images/depoimentos/depoimento-3.jpg',
       estrelas: 5
     }
@@ -141,7 +134,7 @@ const CONFIG = {
       'images/depoimentos/avatar-3.png'
     ],
     texto: function() {
-      return `<strong>${CONFIG.estatisticas.totalPacientesFormatado} pacientes</strong> já transformaram sua relação com a comida`;
+      return `<strong>${CONFIG.estatisticas.totalPacientesFormatado} pessoas</strong> já alcançaram seus objetivos com acompanhamento personalizado`;
     }
   },
   
@@ -151,8 +144,8 @@ const CONFIG = {
   
   materiais: {
     ebookOuGuia: {
-      titulo: '[PREENCHER - Ex: E-book Gratuito: 10 Dicas para Emagrecer]',
-      link: '[PREENCHER - URL do material]'
+      titulo: 'Guia: Alimentação para Corredores',
+      link: '#' // Link será adicionado quando houver material disponível
     }
   },
   
@@ -176,45 +169,46 @@ const CONFIG = {
     },
     instagram: {
       placeholder: 'images/icons/instagram-placeholder.jpg',
-      totalPosts: 6 // Quantos posts do Instagram mostrar
+      totalPosts: 6
     }
   },
   
   // =====================================================
-  // TEXTOS DO SITE
+  // TEXTOS DO SITE - REVISADOS
   // =====================================================
   
   textos: {
     hero: {
-      titulo: 'Emagrecimento saudável com um plano que <span>cabe na sua vida.</span>',
-      subtitulo: 'Reeducação alimentar e acompanhamento com estratégia prática, para você ter resultados duradouros sem dietas restritivas.'
+      titulo: 'Emagrecimento saudável e <span>performance na corrida</span> com planejamento que funciona.',
+      subtitulo: 'Acompanhamento individualizado com suporte em tempo real para você alcançar resultados consistentes, seja para perder peso ou melhorar seu desempenho esportivo.'
     },
     sobre: {
       titulo: 'Conheça a Ellen Pessoa',
-      paragrafo1: 'Meu trabalho é te ajudar a construir uma rotina alimentar possível de manter — com leveza, clareza e estratégia. Acredito que alimentação saudável não precisa ser complicada nem restritiva.',
+      paragrafo1: 'Meu trabalho é criar um planejamento nutricional individualizado que se adapta à sua rotina e aos seus objetivos. Seja emagrecimento ou performance esportiva, o foco é sempre em resultados reais e sustentáveis.',
       paragrafo2: function() {
-        return `Com mais de ${CONFIG.personal.anosExperiencia} anos de experiência em nutrição clínica, meu foco é criar planos alimentares que se adaptem à sua realidade, respeitando suas preferências e rotina.`;
-      }
+        return `Com ${CONFIG.personal.anosExperiencia} anos de experiência e especialização em nutrição esportiva e obesidade, oferço acompanhamento próximo com suporte em tempo real entre as consultas. Esse diferencial promove mais adesão ao plano e, consequentemente, melhores resultados.`;
+      },
+      paragrafo3: 'Atendo presencialmente em Palmas/TO e online para todo o Brasil, sempre com foco em criar estratégias práticas que cabem na sua vida.'
     },
     servicos: {
       titulo: 'Como posso te ajudar',
-      subtitulo: 'Serviços pensados para diferentes objetivos — sempre com um plano realista e personalizado para você.'
+      subtitulo: 'Serviços focados em emagrecimento saudável e nutrição esportiva, com acompanhamento individualizado e suporte contínuo.'
     },
     depoimentos: {
-      titulo: 'O que dizem minhas pacientes',
-      subtitulo: 'Histórias reais de transformação e resultados duradouros.'
+      titulo: 'Resultados reais de quem confia no trabalho',
+      subtitulo: 'Transformações que acontecem com planejamento individualizado e acompanhamento de perto.'
     },
     instagram: {
-      titulo: 'Acompanhe no Instagram',
-      subtitulo: 'Dicas, receitas e conteúdo sobre alimentação saudável.'
+      titulo: 'Siga no Instagram',
+      subtitulo: 'Dicas sobre emagrecimento, nutrição esportiva e alimentação saudável.'
     },
     ctaFinal: {
-      titulo: 'Pronta para transformar sua alimentação?',
-      subtitulo: 'Agende sua consulta e dê o primeiro passo para uma vida mais saudável e equilibrada.',
+      titulo: 'Pronto para transformar seus resultados?',
+      subtitulo: 'Agende sua consulta e tenha acesso a um planejamento individualizado com suporte próximo em todas as etapas.',
       botao: 'Agendar consulta no WhatsApp'
     },
     footer: {
-      tagline: 'Nutrição com estratégia e leveza para resultados que duram.',
+      tagline: 'Planejamento individualizado • Suporte em tempo real • Resultados consistentes',
       copyright: function() {
         const ano = new Date().getFullYear();
         return `© ${ano} Ellen Pessoa Nutricionista. Todos os direitos reservados.`;
@@ -223,46 +217,80 @@ const CONFIG = {
   },
   
   // =====================================================
-  // SEO
+  // SEO - REVISADO
   // =====================================================
   
   seo: {
-    titulo: 'Ellen Pessoa | Nutricionista - Emagrecimento Saudável',
-    descricao: 'Nutricionista Ellen Pessoa - Emagrecimento saudável com reeducação alimentar e acompanhamento personalizado. Resultados duradouros sem dietas restritivas.',
-    keywords: 'nutricionista, emagrecimento, reeducação alimentar, dieta, nutrição, saúde, Ellen Pessoa',
-    autor: 'Ellen Pessoa'
+    titulo: 'Ellen Pessoa | Nutricionista Palmas - Emagrecimento e Performance na Corrida',
+    descricao: 'Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.',
+    keywords: 'nutricionista palmas, nutricionista emagrecimento, nutrição para corredores, performance na corrida, nutricionista esportiva, nutricionista online, emagrecimento saudável',
+    autor: 'Ellen Pessoa',
+    // Palavras-chave de foco (do questionário)
+    keywordsPrincipais: [
+      'nutricionista palmas',
+      'nutricionista',
+      'nutrição para corredores',
+      'nutricionista emagrecimento',
+      'performance na corrida',
+      'nutricionista esportiva'
+    ]
   },
   
   // =====================================================
-  // SERVIÇOS
+  // SERVIÇOS - REVISADOS
   // =====================================================
   
   servicos: [
     {
       id: 1,
-      titulo: 'Emagrecimento',
-      descricao: 'Plano alimentar focado em perda de peso saudável e sustentável, sem dietas da moda ou restrições extremas.',
+      titulo: 'Emagrecimento Saudável',
+      descricao: 'Planejamento nutricional individualizado para perda de peso de forma consistente e sustentável, com estratégias que se adaptam à sua rotina.',
       icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
     },
     {
       id: 2,
-      titulo: 'Reeducação Alimentar',
-      descricao: 'Transforme sua relação com a comida. Aprenda a fazer escolhas conscientes que duram a vida toda.',
-      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>'
+      titulo: 'Nutrição para Corredores',
+      descricao: 'Plano alimentar focado em melhorar sua performance na corrida, com estratégias de nutrição esportiva para treino e competição.',
+      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>'
     },
     {
       id: 3,
-      titulo: 'Acompanhamento Contínuo',
-      descricao: 'Suporte constante para ajustar seu plano conforme sua evolução e mudanças na rotina.',
-      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>'
+      titulo: 'Acompanhamento com Suporte',
+      descricao: 'Acompanhamento próximo entre consultas com suporte em tempo real para dúvidas e ajustes na rotina, promovendo mais adesão ao plano.',
+      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>'
     },
     {
       id: 4,
-      titulo: 'Consulta Online',
-      descricao: 'Atendimento de qualidade onde você estiver. Consultas por videochamada com toda praticidade.',
-      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM14 13h-3v3H9v-3H6v-2h3V8h2v3h3v2z"/></svg>'
+      titulo: 'Consultas Online',
+      descricao: 'Atendimento de qualidade para todo o Brasil por videochamada, com a mesma dedicação e suporte do atendimento presencial.',
+      icone: '<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>'
     }
-  ]
+  ],
+  
+  // =====================================================
+  // DIFERENCIAIS (NOVO)
+  // =====================================================
+  
+  diferenciais: {
+    principal: 'Planejamento individualizado com acompanhamento próximo e suporte em tempo real entre as consultas',
+    lista: [
+      'Planejamento 100% individualizado para seu objetivo e rotina',
+      'Acompanhamento próximo entre consultas',
+      'Suporte em tempo real para dúvidas e ajustes',
+      'Estratégias práticas que promovem adesão',
+      'Atendimento presencial em Palmas/TO e online'
+    ]
+  },
+  
+  // =====================================================
+  // PÚBLICO-ALVO (NOVO - baseado no questionário)
+  // =====================================================
+  
+  publicoAlvo: {
+    principal: 'Mulheres e homens de 20 a 40 anos',
+    secundario: 'Também atendo pessoas de 18 a 20 anos e acima de 40 anos',
+    descricao: 'Pessoas que buscam emagrecimento saudável ou melhorar performance esportiva (especialmente corrida)'
+  }
   
 };
 
@@ -270,9 +298,6 @@ const CONFIG = {
 // FUNÇÕES AUXILIARES
 // =====================================================
 
-/**
- * Retorna o link do WhatsApp formatado
- */
 CONFIG.getWhatsAppLink = function(mensagem = '') {
   if (mensagem) {
     return this.contato.telefone.whatsappComMensagem(mensagem);
@@ -280,34 +305,21 @@ CONFIG.getWhatsAppLink = function(mensagem = '') {
   return this.contato.telefone.whatsappLink();
 };
 
-/**
- * Retorna o CRN completo formatado
- */
 CONFIG.getCRNCompleto = function() {
   return this.personal.crn.completo();
 };
 
-/**
- * Retorna a localização completa
- */
 CONFIG.getLocalizacao = function() {
   return this.contato.localizacao.completo();
 };
 
-/**
- * Retorna o link do Instagram
- */
 CONFIG.getInstagramLink = function() {
   return this.urls.instagram.url();
 };
 
-/**
- * Valida se todas as configurações obrigatórias foram preenchidas
- */
 CONFIG.validar = function() {
   const camposPendentes = [];
   
-  // Verifica campos que ainda têm [PREENCHER]
   const verificarObjeto = (obj, caminho = '') => {
     for (const key in obj) {
       const valor = obj[key];
@@ -337,12 +349,10 @@ CONFIG.validar = function() {
 // EXPORTAR CONFIGURAÇÕES
 // =====================================================
 
-// Para uso no navegador
 if (typeof window !== 'undefined') {
   window.CONFIG = CONFIG;
 }
 
-// Para uso em Node.js (se necessário)
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = CONFIG;
 }
