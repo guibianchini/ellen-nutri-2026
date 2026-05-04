@@ -16,19 +16,6 @@
     font-size: var(--font-size-2xl);
   }
 
-  /* Header */
-  .nav {
-    display: block;
-  }
-
-  .header__cta {
-    display: inline-flex;
-  }
-
-  .menu-toggle {
-    display: none;
-  }
-
   /* Hero */
   .hero__container {
     flex-direction: row;
@@ -52,6 +39,11 @@
 
   .hero__ctas {
     flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero__ctas .btn {
+    width: auto;
   }
 
   .hero__social-proof {
@@ -85,6 +77,25 @@
   /* Serviços */
   .servicos__grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Planos */
+  .planos__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .consultoria__body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Como Funciona */
+  .como-funciona__modalities {
+    flex-direction: row;
+    gap: var(--spacing-lg);
+  }
+
+  .como-funciona__modality {
+    flex: 1;
   }
 
   /* Depoimentos */
@@ -140,6 +151,19 @@
 /* Desktop (1024px+) */
 @media (min-width: 1024px) {
 
+  /* Header */
+  .nav {
+    display: block;
+  }
+
+  .header__cta {
+    display: inline-flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
   /* Tipografia */
   h1 {
     font-size: var(--font-size-4xl);
@@ -154,9 +178,22 @@
     max-width: 450px;
   }
 
-  /* Serviços */
+  /* Serviços — 3 cards no topo + 2 centralizados embaixo */
   .servicos__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .servicos__grid .servico-card {
+    grid-column: span 2;
+  }
+
+  .servicos__grid .servico-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  /* Planos */
+  .planos__grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   /* Depoimentos */

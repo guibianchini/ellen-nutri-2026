@@ -80,6 +80,11 @@
   font-size: var(--font-size-sm);
   color: rgba(255, 255, 255, 0.7);
   margin-bottom: var(--spacing-sm);
+  text-decoration: none;
+}
+
+a.footer__contact-item:hover {
+  color: rgba(255, 255, 255, 1);
 }
 
 .footer__contact-icon {

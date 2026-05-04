@@ -13,6 +13,11 @@
   transition: box-shadow var(--transition-normal);
 }
 
+.header.glass {
+  border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+  border-top: none;
+}
+
 .header--scrolled {
   box-shadow: var(--shadow-md);
 }
