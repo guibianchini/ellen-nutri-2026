@@ -1,97 +1,41 @@
-# =====================================================
-# .gitignore - Ellen Pessoa Nutricionista
-# Projeto Landing Page (HTML/CSS/JS Puro)
-# =====================================================
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# -----------------------------------------------------
-# Arquivos do Sistema Operacional
-# -----------------------------------------------------
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-Desktop.ini
+*.pem
 
-# -----------------------------------------------------
-# IDEs e Editores
-# -----------------------------------------------------
-.vscode/
-.idea/
-*.sublime-project
-*.sublime-workspace
-*.swp
-*.swo
-*~
-.project
-.settings/
-
-# -----------------------------------------------------
-# Arquivos de Ambiente e Configuração Local
-# -----------------------------------------------------
-.env
-.env.local
-.env.development
-.env.production
-*.local
-config.local.js
-
-# -----------------------------------------------------
-# Logs e Cache
-# -----------------------------------------------------
-*.log
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.cache/
-*.cache
+.pnpm-debug.log*
 
-# -----------------------------------------------------
-# Arquivos Temporários
-# -----------------------------------------------------
-tmp/
-temp/
-*.tmp
-*.temp
-*.bak
-*.backup
+# env files (can opt-in for committing if needed)
+.env*
 
-# -----------------------------------------------------
-# Arquivos de Build (caso use ferramentas no futuro)
-# -----------------------------------------------------
-dist/
-build/
-out/
-node_modules/
-.npm/
-.yarn/
+# vercel
+.vercel
 
-# -----------------------------------------------------
-# Arquivos de Imagem Originais/Editáveis
-# -----------------------------------------------------
-*.psd
-*.ai
-*.sketch
-*.fig
-*.xd
-/originais/
-/design-files/
-
-# -----------------------------------------------------
-# Arquivos Compactados
-# -----------------------------------------------------
-*.zip
-*.rar
-*.7z
-*.tar
-*.gz
-
-# -----------------------------------------------------
-# Outros
-# -----------------------------------------------------
-.htaccess.local
-*.map
-.netlify/
-.vercel/
+# typescript
+*.tsbuildinfo
+next-env.d.ts

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ellenpessoanutri.com.br/sitemap.xml

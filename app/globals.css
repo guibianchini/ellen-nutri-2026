@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Cores ─── */
+  --color-bege-claro: #f5f1e3;
+  --color-bege-medio: #e8dcc8;
+  --color-creme: #faf8f5;
+  --color-marrom-chocolate: #5d4037;
+  --color-marrom-chocolate-dark: #4a3228;
+  --color-marrom-medio: #8d6e63;
+  --color-marrom-rosado: #a1726a;
+  --color-marrom-rosado-dark: #8a5f58;
+  --color-rosa-terroso: #d4b5a8;
+  --color-rosa-terroso-dark: #c4a090;
+  --color-preto-suave: #2c2420;
+  --color-text-light: #4a4745;
+  --color-text-muted: #7a7673;
+
+  /* Aliases semânticos */
+  --color-primary: var(--color-marrom-chocolate);
+  --color-primary-dark: var(--color-marrom-chocolate-dark);
+  --color-primary-light: var(--color-marrom-medio);
+  --color-secondary: var(--color-rosa-terroso);
+  --color-secondary-dark: var(--color-rosa-terroso-dark);
+  --color-accent: var(--color-marrom-rosado);
+  --color-accent-dark: var(--color-marrom-rosado-dark);
+  --color-bg: var(--color-bege-claro);
+  --color-bg-alt: var(--color-bege-medio);
+  --color-text: var(--color-preto-suave);
+
+  /* ─── Tipografia ─── */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* ─── Container ─── */
+  --container-max-width: 1200px;
+
+  /* ─── Sombras ─── */
+  --shadow-card: 0 4px 6px rgba(33, 31, 30, 0.07);
+  --shadow-card-hover: 0 10px 15px rgba(33, 31, 30, 0.12);
+  --shadow-xl: 0 20px 25px rgba(33, 31, 30, 0.15);
+}
+
+/* ─── Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f1e3;
+  color: #2c2420;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Container helper ─── */
+.container {
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ─── Glassmorphism utilities ─── */
+.glass {
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  background-color: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Section base ─── */
+.section {
+  padding: 4rem 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 6rem 0;
+  }
+}
+
+/* ─── Section header ─── */
+.section__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2c2420;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.section__subtitle {
+  font-size: 1rem;
+  color: #4a4745;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .section__title {
+    font-size: 2.25rem;
+  }
+
+  .section__subtitle {
+    font-size: 1.125rem;
+  }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f1e3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4b5a8;
+  border-radius: 4px;
+}
+
+/* ─── Focus visible ─── */
+:focus-visible {
+  outline: 2px solid #5d4037;
+  outline-offset: 2px;
+}

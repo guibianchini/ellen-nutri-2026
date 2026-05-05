@@ -1,19 +1,24 @@
 {
-  "name": "ellen-nutri-2026",
-  "version": "1.0.0",
-  "description": "Landing page para Ellen Pessoa Nutricionista",
+  "name": "next-app",
+  "version": "0.1.0",
+  "private": true,
   "scripts": {
-    "build:css": "postcss styles/main.css -o styles/main.min.css",
-    "build": "npm run build:css",
-    "watch:css": "postcss styles/main.css -o styles/main.min.css --watch"
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start"
+  },
+  "dependencies": {
+    "framer-motion": "^12.38.0",
+    "next": "15.5.15",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "postcss": "^8.4.32",
-    "postcss-cli": "^11.0.0",
-    "postcss-import": "^16.0.0",
-    "cssnano": "^6.0.2"
-  },
-  "author": "Gui Bianchini",
-  "license": "UNLICENSED",
-  "private": true
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
 }
