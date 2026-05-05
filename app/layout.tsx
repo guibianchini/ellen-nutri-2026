@@ -30,7 +30,9 @@ export const metadata: Metadata = {
       "Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.",
     images: [
       {
-        url: "/images/hero/ellen-pessoa-hero.jpg",
+        url: `${BASE_URL}/images/hero/ellen-pessoa-hero.jpg`,
+        width: 1200,
+        height: 630,
         alt: "Ellen Pessoa Nutricionista",
       },
     ],
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
       "Ellen Pessoa | Nutricionista Palmas - Emagrecimento e Performance na Corrida",
     description:
       "Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.",
-    images: ["/images/hero/ellen-pessoa-hero.jpg"],
+    images: [`${BASE_URL}/images/hero/ellen-pessoa-hero.jpg`],
   },
   robots: { index: true, follow: true },
   icons: {
