@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations";
-import { config, imgSrc } from "@/lib/config";
+import { config } from "@/lib/config";
 import InfiniteCarousel from "@/components/ui/InfiniteCarousel";
 
 export default function Servicos() {
@@ -48,7 +48,7 @@ export default function Servicos() {
             >
               <div className="w-14 h-14 rounded-full flex items-center justify-center bg-rosa-terroso/20">
                 <Image
-                  src={imgSrc(`/images/icons/${servico.icone}.svg`)}
+                  src={`/images/icons/${servico.icone}.svg`}
                   alt=""
                   width={30}
                   height={30}

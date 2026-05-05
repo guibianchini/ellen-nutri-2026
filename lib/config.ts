@@ -316,9 +316,6 @@ export const config = {
 };
 
 // Helper functions
-export const imgSrc = (path: string) =>
-  `https://guibianchini.github.io/ellen-nutri-2026-temp/${path}`;
-
 export const getWhatsAppLink = (mensagem?: string) =>
   mensagem
     ? config.contato.telefone.whatsappComMensagem(mensagem)
