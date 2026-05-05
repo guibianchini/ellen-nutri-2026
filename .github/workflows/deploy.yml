@@ -30,7 +30,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -38,7 +38,10 @@ jobs:
 
       - name: Build
         run: pnpm build
-        # Gera a pasta /out com o site estático
+        env:
+          # Deixe vazio quando houver domínio customizado (CNAME).
+          # Defina como /nome-do-repo para deploy em subpath do github.io
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
