@@ -18,9 +18,9 @@ const wordVariant = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { type: "spring", stiffness: 220, damping: 42 },
+    transition: { type: "spring" as const, stiffness: 220, damping: 42 },
   },
-};
+} as const;
 
 export default function TextReveal({
   text,

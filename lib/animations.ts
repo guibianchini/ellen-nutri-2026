@@ -113,7 +113,7 @@ export const heroWord: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { type: "spring", stiffness: 220, damping: 40 },
+    transition: { type: "spring" as const, stiffness: 220, damping: 40 },
   },
 };
 
