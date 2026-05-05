@@ -76,7 +76,7 @@ export const config = {
     comoFunciona: {
       titulo: "Entenda como funciona",
       subtitulo:
-        "Um acompanhamento próximo, do primeiro contato até os resultados.",
+        "Acompanhamento próximo, do primeiro contato até os resultados.",
     },
     planos: {
       titulo: "Acompanhamento nutricional",
