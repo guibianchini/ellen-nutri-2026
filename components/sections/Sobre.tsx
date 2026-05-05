@@ -104,7 +104,9 @@ export default function Sobre() {
                     aria-hidden="true"
                     className="shrink-0"
                   />
-                  <span className="text-sm text-text-light">{cred.texto}</span>
+                  <span className="text-base text-text-light">
+                    {cred.texto}
+                  </span>
                 </motion.div>
               ))}
             </motion.div>

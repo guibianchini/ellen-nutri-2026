@@ -71,7 +71,7 @@ export const config = {
     servicos: {
       titulo: "Como posso te ajudar",
       subtitulo:
-        "Atendimento individualizado para emagrecimento, nutrição esportiva, saúde, melhora de hábitos e hipertrofia — com estratégias que se adaptam à sua rotina e objetivos.",
+        "Seja qual for o seu ponto de partida, o plano é construído pra caber na sua rotina, com acompanhamento de perto e ajustes sempre que precisar.",
     },
     comoFunciona: {
       titulo: "Entenda como funciona",
@@ -81,7 +81,7 @@ export const config = {
     planos: {
       titulo: "Acompanhamento nutricional",
       subtitulo:
-        "Mensal, trimestral e semestral — escolha o formato que melhor se encaixa na sua rotina e objetivos.",
+        "Escolha o formato que melhor se encaixa na sua rotina e objetivos.",
     },
     depoimentos: {
       titulo: "Resultados reais de quem confia no trabalho",
@@ -113,10 +113,6 @@ export const config = {
       texto: "Especialista em Nutrição Esportiva e Obesidade pela USP",
     },
     { icone: "icon-person", texto: "Antropometrista certificada pelo ISAK" },
-    {
-      icone: "icon-science",
-      texto: "Bacharel em Ciências Biológicas pela UENF",
-    },
   ],
 
   servicos: [
@@ -129,28 +125,28 @@ export const config = {
     },
     {
       id: 2,
-      titulo: "Nutrição para Corredores",
+      titulo: "Nutrição para corredores",
       descricao:
         "A nutrição é ajustada ao seu volume de treino, provas e rotina, com foco em melhorar rendimento, recuperação e saúde. Estratégias baseadas em ciência e orientações específicas para o seu nível de treinamento.",
       icone: "icon-runner",
     },
     {
       id: 3,
-      titulo: "Saúde e Tratamento de Doenças",
+      titulo: "Saúde e tratamento de doenças",
       descricao:
         "Plano alimentar individualizado para controle ou tratamento de condições como resistência à insulina, diabetes, dislipidemias, hipertensão e problemas gastrointestinais, com abordagem realista e mudanças graduais e sustentáveis.",
       icone: "icon-heart",
     },
     {
       id: 4,
-      titulo: "Melhora de Hábitos",
+      titulo: "Melhora de hábitos",
       descricao:
         "Ideal para quem quer construir uma relação mais equilibrada com a comida. O acompanhamento foca em educação alimentar, planejamento e criação de hábitos que promovem autonomia, consciência alimentar e resultados duradouros.",
       icone: "icon-lightbulb",
     },
     {
       id: 5,
-      titulo: "Hipertrofia e Nutrição Esportiva",
+      titulo: "Hipertrofia e nutrição esportiva",
       descricao:
         "Estratégias nutricionais alinhadas ao seu treino, rotina e nível de treinamento, com ajustes de calorias, distribuição de refeições e macronutrientes para maximizar resultados respeitando seu ritmo, saúde e constância.",
       icone: "icon-barbell",
@@ -169,11 +165,15 @@ export const config = {
           tag: "Presencial — Palmas/TO",
           descricao:
             "A avaliação física segue a metodologia internacional da ISAK (International Society for the Advancement of Kinanthropometry), com dados de composição corporal como massa muscular, percentual de gordura e circunferência da cintura.",
+          descricaoCompacta:
+            "Avaliação física pelo método ISAK, com medidas de composição corporal.",
         },
         {
           tag: "Online — qualquer lugar do mundo",
           descricao:
             "O atendimento acontece via Google Meet. A avaliação física é feita por coleta de dados como peso, altura e medidas de circunferência, com instruções ao final do atendimento. Também é possível trabalhar com fotos padronizadas, caso se sinta confortável.",
+          descricaoCompacta:
+            "Atendimento via Google Meet, com coleta de medidas guiada e fotos padronizadas opcionais.",
         },
       ],
     },

@@ -192,3 +192,22 @@ export const buttonHover = {
 export const buttonTap = {
   scale: 0.98,
 };
+
+// ─── Horizontal steps (sequential entrance, left → right) ────────────────────
+export const stepEntrance: Variants = {
+  hidden: { opacity: 0, x: 50 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.55, ease: easingOut, delay: i * 0.18 },
+  }),
+};
+
+export const stepConnector: Variants = {
+  hidden: { opacity: 0, scaleX: 0 },
+  visible: (i: number) => ({
+    opacity: 1,
+    scaleX: 1,
+    transition: { duration: 0.4, ease: easingOut, delay: i * 0.18 + 0.12 },
+  }),
+};

@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { staggerContainer, fadeInUp } from "@/lib/animations";
+import { fadeInUp } from "@/lib/animations";
 import { config, imgSrc } from "@/lib/config";
+import InfiniteCarousel from "@/components/ui/InfiniteCarousel";
 
 export default function Servicos() {
   return (
@@ -29,23 +30,16 @@ export default function Servicos() {
           </p>
         </motion.div>
 
-        {/* Grid */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        {/* Carrossel */}
+        <InfiniteCarousel speed={45} gap={24}>
           {config.servicos.map((servico) => (
             <motion.article
               key={servico.id}
-              variants={fadeInUp}
               whileHover={{
                 y: -6,
                 boxShadow: "0 10px 15px rgba(33,31,30,0.12)",
               }}
-              className="glass-dark bg-creme rounded-xl p-6 shadow-card flex flex-col gap-4 transition-shadow duration-300 cursor-default"
+              className="glass-dark bg-creme rounded-xl p-6 shadow-card flex flex-col gap-4 transition-shadow duration-300 cursor-default shrink-0 w-72"
               style={{
                 background: "rgba(250,248,245,0.9)",
                 backdropFilter: "blur(8px)",
@@ -61,15 +55,15 @@ export default function Servicos() {
                   aria-hidden="true"
                 />
               </div>
-              <h3 className="text-lg font-semibold text-preto-suave">
+              <h3 className="text-xl font-semibold text-preto-suave">
                 {servico.titulo}
               </h3>
-              <p className="text-sm text-text-light leading-relaxed flex-1">
+              <p className="text-base text-text-light leading-relaxed flex-1">
                 {servico.descricao}
               </p>
             </motion.article>
           ))}
-        </motion.div>
+        </InfiniteCarousel>
       </div>
     </section>
   );

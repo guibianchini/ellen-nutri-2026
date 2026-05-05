@@ -65,8 +65,8 @@ export default function Planos() {
               <div
                 className={`${headerColors[plano.cor]} px-6 py-5 text-white`}
               >
-                <h3 className="text-xl font-bold mb-1">{plano.nome}</h3>
-                <p className="text-sm text-white/85">{plano.resumo}</p>
+                <h3 className="text-2xl font-bold mb-1">{plano.nome}</h3>
+                <p className="text-base text-white/85">{plano.resumo}</p>
               </div>
 
               {/* Body */}
@@ -85,7 +85,7 @@ export default function Planos() {
                         aria-hidden="true"
                         className="shrink-0"
                       />
-                      <span className="text-sm text-text-light">
+                      <span className="text-base text-text-light">
                         {feat.texto}
                       </span>
                     </li>
@@ -96,7 +96,7 @@ export default function Planos() {
                   href={getWhatsAppLink(plano.whatsappMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center w-full py-3 px-4 rounded-lg font-medium text-sm bg-marrom-chocolate text-white hover:bg-marrom-chocolate-dark transition-colors duration-300 no-underline"
+                  className="flex items-center justify-center w-full py-3 px-4 rounded-lg font-medium text-base bg-marrom-chocolate text-white hover:bg-marrom-chocolate-dark transition-colors duration-300 no-underline"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -116,10 +116,10 @@ export default function Planos() {
           className="bg-white rounded-xl shadow-card overflow-hidden"
         >
           <div className="bg-bege-medio px-6 py-5 border-l-4 border-marrom-rosado">
-            <h3 className="text-xl font-semibold text-preto-suave">
+            <h3 className="text-2xl font-semibold text-preto-suave">
               Consultoria mensal ou trimestral
             </h3>
-            <p className="text-sm text-marrom-rosado mt-1">
+            <p className="text-base text-marrom-rosado mt-1">
               Planejamento completo com apenas um formulário!
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function Planos() {
           <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Left */}
             <div>
-              <p className="text-sm text-text-light leading-relaxed mb-3">
+              <p className="text-base text-text-light leading-relaxed mb-3">
                 Na consultoria não trabalharemos com consulta. Sua dieta e
                 planejamento serão entregues a partir das respostas de um
                 formulário detalhado sobre objetivos, rotina e contexto.{" "}
@@ -136,7 +136,7 @@ export default function Planos() {
                   eficiência e acessibilidade.
                 </strong>
               </p>
-              <p className="text-sm text-text-light leading-relaxed">
+              <p className="text-base text-text-light leading-relaxed">
                 Ideal para quem busca a segurança de um{" "}
                 <strong className="text-preto-suave">
                   planejamento feito sob medida
@@ -148,7 +148,7 @@ export default function Planos() {
             {/* Right */}
             <div className="flex flex-col gap-4">
               <div className="bg-bege-claro rounded-lg p-4">
-                <h4 className="text-sm font-semibold text-preto-suave mb-3">
+                <h4 className="text-base font-semibold text-preto-suave mb-3">
                   Incluso junto com o planejamento:
                 </h4>
                 <ul className="flex flex-col gap-2 list-none m-0 p-0">
@@ -169,13 +169,13 @@ export default function Planos() {
                           clipRule="evenodd"
                         />
                       </svg>
-                      <span className="text-sm text-text-light">{item}</span>
+                      <span className="text-base text-text-light">{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <p className="text-sm text-text-light">
+              <p className="text-base text-text-light">
                 <strong className="text-preto-suave">Pagamento</strong> via PIX
                 ou no Cartão de Crédito em 1x (mensal) ou até 3x (trimestral).
               </p>
@@ -184,7 +184,7 @@ export default function Planos() {
 
           {/* Warning */}
           <div className="mx-6 mb-4 p-4 rounded-lg border-l-4 border-marrom-rosado bg-rosa-terroso/10">
-            <p className="text-sm text-text-light leading-relaxed">
+            <p className="text-base text-text-light leading-relaxed">
               <strong className="text-preto-suave">Atenção:</strong> este
               formato não é indicado se você nunca teve contato anterior com
               nutricionistas, se entende pouco ou nada sobre alimentos e
@@ -200,7 +200,7 @@ export default function Planos() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-marrom-chocolate text-marrom-chocolate font-medium px-6 py-2.5 rounded-lg hover:bg-marrom-chocolate hover:text-white transition-colors duration-300 no-underline text-sm"
+              className="inline-flex items-center gap-2 border border-marrom-chocolate text-marrom-chocolate font-medium px-6 py-2.5 rounded-lg hover:bg-marrom-chocolate hover:text-white transition-colors duration-300 no-underline text-base"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >

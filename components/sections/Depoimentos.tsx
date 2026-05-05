@@ -54,7 +54,7 @@ export default function Depoimentos() {
                 y: -5,
                 boxShadow: "0 10px 20px rgba(33,31,30,0.12)",
               }}
-              className="bg-white rounded-xl p-6 shadow-card flex flex-col gap-4 relative transition-shadow duration-300"
+              className="bg-white rounded-xl p-6 shadow-card flex flex-col gap-4 relative transition-shadow duration-300 cursor-default"
             >
               {/* Decorative quote mark */}
               <span
@@ -65,7 +65,7 @@ export default function Depoimentos() {
               </span>
 
               <blockquote
-                className="text-sm text-text-light leading-relaxed relative z-10 flex-1"
+                className="text-base text-text-light leading-relaxed relative z-10 flex-1"
                 dangerouslySetInnerHTML={{
                   __html: `&ldquo;${dep.texto}&rdquo;`,
                 }}
@@ -79,7 +79,7 @@ export default function Depoimentos() {
                   {dep.inicial}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-preto-suave">
+                  <p className="text-base font-semibold text-preto-suave">
                     {dep.nome}
                   </p>
                 </div>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import {
   heroTitleContainer,
   heroWord,
@@ -14,11 +14,25 @@ import { config, getWhatsAppLink, imgSrc } from "@/lib/config";
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { scrollYProgress } = useScroll({
-    target: ref,
+    target: mounted ? ref : undefined,
     offset: ["start start", "end start"],
   });
   const imageY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+
+  if (!mounted) {
+    return (
+      <section
+        className="relative min-h-screen flex items-center bg-bege-claro overflow-hidden pt-[72px]"
+        aria-label="Apresentação"
+      />
+    );
+  }
 
   return (
     <section

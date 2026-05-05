@@ -1,18 +1,32 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { staggerContainerSlow, fadeInUp } from "@/lib/animations";
+import { fadeInUp } from "@/lib/animations";
 import { config } from "@/lib/config";
 import TextReveal from "@/components/ui/TextReveal";
+import HorizontalSteps from "@/components/ui/HorizontalSteps";
 
 export default function ComoFunciona() {
   return (
     <section
       id="saiba-como-funciona"
-      className="section bg-bege-medio"
+      className="section bg-bege-medio relative overflow-hidden"
       aria-labelledby="como-funciona-titulo"
     >
-      <div className="container">
+      {/* Logo pattern texture */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: "url('/images/logo/ellen-logo-minimo.webp')",
+          backgroundRepeat: "repeat",
+          backgroundSize: "100px 100px",
+          opacity: 0.04,
+          mixBlendMode: "multiply",
+        }}
+      />
+
+      <div className="container relative">
         {/* Header */}
         <div className="section__header">
           <TextReveal
@@ -33,28 +47,21 @@ export default function ComoFunciona() {
         </div>
 
         {/* Steps */}
-        <motion.div
-          variants={staggerContainerSlow}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="flex flex-col gap-6 max-w-3xl mx-auto"
-        >
+        <HorizontalSteps>
           {config.passos.map((passo) => (
             <motion.div
               key={passo.numero}
-              variants={fadeInUp}
               whileHover={{ y: -3, boxShadow: "0 8px 24px rgba(33,31,30,0.1)" }}
-              className="bg-white rounded-xl shadow-card p-6 sm:p-8 transition-shadow duration-300"
+              className="h-full  bg-white rounded-xl shadow-card p-6 sm:p-8 transition-shadow duration-300"
             >
               <div className="flex items-start gap-5">
                 {/* Number badge */}
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-rosa-terroso/30 flex items-center justify-center font-bold text-lg text-marrom-chocolate">
+                <div className="shrink-0 w-12 h-12 rounded-full bg-rosa-terroso/30 flex items-center justify-center font-bold text-xl text-marrom-chocolate">
                   {passo.numero}
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-semibold text-preto-suave mb-2">
+                  <h3 className="text-xl font-semibold text-preto-suave mb-3">
                     {passo.titulo}
                   </h3>
 
@@ -64,7 +71,7 @@ export default function ComoFunciona() {
                         {(passo.textos as string[]).map((t, i) => (
                           <p
                             key={i}
-                            className="text-sm text-text-light leading-relaxed"
+                            className="text-base text-text-light leading-relaxed"
                             dangerouslySetInnerHTML={{ __html: t }}
                           />
                         ))}
@@ -79,11 +86,11 @@ export default function ComoFunciona() {
                           key={i}
                           className="flex-1 bg-creme rounded-lg p-3 border-l-2 border-marrom-rosado"
                         >
-                          <span className="text-xs font-semibold uppercase tracking-wide text-marrom-rosado block mb-1">
+                          <span className="text-sm font-semibold uppercase tracking-wide text-marrom-rosado block mb-2">
                             {mod.tag}
                           </span>
-                          <p className="text-sm text-text-light">
-                            {mod.descricao}
+                          <p className="text-base text-text-light leading-relaxed">
+                            {mod.descricaoCompacta}
                           </p>
                         </div>
                       ))}
@@ -95,18 +102,18 @@ export default function ComoFunciona() {
                     <ul className="flex flex-col divide-y divide-bege-medio list-none m-0 p-0">
                       {passo.subItens.map((sub, i) => (
                         <li key={i} className="py-3 first:pt-0 last:pb-0">
-                          <div className="flex items-center gap-2 flex-wrap mb-1">
-                            <span className="text-sm font-semibold text-preto-suave">
+                          <div className="flex items-center gap-2 flex-wrap mb-2">
+                            <span className="text-base font-semibold text-preto-suave">
                               {sub.titulo}
                             </span>
                             {"badge" in sub && sub.badge && (
-                              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-rosa-terroso/30 text-marrom-chocolate">
+                              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-rosa-terroso/30 text-marrom-chocolate whitespace-nowrap">
                                 {sub.badge}
                               </span>
                             )}
                           </div>
                           <p
-                            className="text-sm text-text-light"
+                            className="text-base text-text-light leading-relaxed"
                             dangerouslySetInnerHTML={{ __html: sub.descricao }}
                           />
                         </li>
@@ -117,7 +124,7 @@ export default function ComoFunciona() {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </HorizontalSteps>
       </div>
     </section>
   );
