@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { config, getWhatsAppLink, getInstagramUrl } from "@/lib/config";
+import { config, getWhatsAppLink, getInstagramUrl, imgSrc } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Ellen Pessoa | Links",
@@ -57,7 +57,7 @@ export default function LinksPage() {
         {/* Profile */}
         <header className="text-center mb-8">
           <Image
-            src="/images/hero/ellen-pessoa-hero.jpg"
+            src={imgSrc("/images/hero/ellen-pessoa-hero.jpg")}
             alt="Ellen Pessoa - Nutricionista"
             width={100}
             height={100}
@@ -134,7 +134,7 @@ export default function LinksPage() {
             className="flex items-center justify-center w-11 h-11 rounded-full bg-white hover:bg-marrom-chocolate transition-colors duration-300 no-underline shadow-sm group"
           >
             <Image
-              src="/images/icons/icon-whatsapp-brown.svg"
+              src={imgSrc("/images/icons/icon-whatsapp-brown.svg")}
               alt=""
               width={20}
               height={20}

@@ -10,7 +10,7 @@ import {
   heroCtas,
   heroImage,
 } from "@/lib/animations";
-import { config, getWhatsAppLink } from "@/lib/config";
+import { config, getWhatsAppLink, imgSrc } from "@/lib/config";
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -102,7 +102,7 @@ export default function Hero() {
                 whileTap={{ scale: 0.98 }}
               >
                 <Image
-                  src="/images/icons/icon-whatsapp-white.svg"
+                  src={imgSrc("/images/icons/icon-whatsapp-white.svg")}
                   alt=""
                   width={18}
                   height={18}
@@ -146,7 +146,7 @@ export default function Hero() {
                 }}
               />
               <Image
-                src="/images/hero/ellen-pessoa-hero.jpg"
+                src={imgSrc("/images/hero/ellen-pessoa-hero.jpg")}
                 alt="Ellen Pessoa, Nutricionista"
                 width={460}
                 height={560}

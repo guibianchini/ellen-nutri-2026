@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { config, getWhatsAppLink, getInstagramUrl } from "@/lib/config";
+import { config, getWhatsAppLink, getInstagramUrl, imgSrc } from "@/lib/config";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -19,7 +19,7 @@ export default function Footer() {
               aria-label="Ellen Pessoa Nutricionista — Página inicial"
             >
               <Image
-                src="/images/logo/ellenpessoa-nutri.svg"
+                src={imgSrc("/images/logo/ellenpessoa-nutri.svg")}
                 alt="Ellen Pessoa Nutricionista"
                 width={160}
                 height={40}
@@ -59,7 +59,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 list-none m-0 p-0">
               <li className="flex items-start gap-2">
                 <Image
-                  src="/images/icons/icon-whatsapp-white.svg"
+                  src={imgSrc("/images/icons/icon-whatsapp-white.svg")}
                   alt=""
                   width={16}
                   height={16}
@@ -157,7 +157,7 @@ export default function Footer() {
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-marrom-rosado transition-colors duration-300 no-underline"
               >
                 <Image
-                  src="/images/icons/icon-whatsapp-white.svg"
+                  src={imgSrc("/images/icons/icon-whatsapp-white.svg")}
                   alt=""
                   width={20}
                   height={20}

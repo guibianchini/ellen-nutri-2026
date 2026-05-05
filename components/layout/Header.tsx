@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { mobileMenuVariants, mobileMenuItemVariants } from "@/lib/animations";
-import { getWhatsAppLink } from "@/lib/config";
+import { getWhatsAppLink, imgSrc } from "@/lib/config";
 
 const desktopNavLinks = [
   { href: "#sobre", label: "Sobre" },
@@ -104,7 +104,7 @@ export default function Header() {
           {/* Logo */}
           <a href="/" aria-label="Ellen Pessoa Nutricionista — Página inicial">
             <Image
-              src="/images/logo/ellenpessoa-nutri.svg"
+              src={imgSrc("/images/logo/ellenpessoa-nutri.svg")}
               alt="Ellen Pessoa Nutricionista"
               width={160}
               height={40}
@@ -154,7 +154,7 @@ export default function Header() {
               whileTap={{ scale: 0.98 }}
             >
               <Image
-                src="/images/icons/icon-whatsapp-white.svg"
+                src={imgSrc("/images/icons/icon-whatsapp-white.svg")}
                 alt=""
                 width={16}
                 height={16}
@@ -239,7 +239,7 @@ export default function Header() {
                 custom={mobileNavLinks.length}
               >
                 <Image
-                  src="/images/icons/icon-whatsapp-white.svg"
+                  src={imgSrc("/images/icons/icon-whatsapp-white.svg")}
                   alt=""
                   width={18}
                   height={18}

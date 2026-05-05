@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp, scaleIn } from "@/lib/animations";
-import { config, getWhatsAppLink } from "@/lib/config";
+import { config, getWhatsAppLink, imgSrc } from "@/lib/config";
 
 const headerColors: Record<string, string> = {
   mensal: "bg-marrom-rosado",
@@ -78,7 +78,7 @@ export default function Planos() {
                       className="flex items-center gap-3 py-3 border-b border-bege-medio last:border-0"
                     >
                       <Image
-                        src={`/images/icons/${feat.icone}.svg`}
+                        src={imgSrc(`/images/icons/${feat.icone}.svg`)}
                         alt=""
                         width={18}
                         height={18}

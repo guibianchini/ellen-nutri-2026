@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
-import { config } from "@/lib/config";
+import { config, imgSrc } from "@/lib/config";
 
 export default function Servicos() {
   return (
@@ -54,7 +54,7 @@ export default function Servicos() {
             >
               <div className="w-14 h-14 rounded-full flex items-center justify-center bg-rosa-terroso/20">
                 <Image
-                  src={`/images/icons/${servico.icone}.svg`}
+                  src={imgSrc(`/images/icons/${servico.icone}.svg`)}
                   alt=""
                   width={30}
                   height={30}

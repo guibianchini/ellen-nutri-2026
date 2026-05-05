@@ -8,6 +8,7 @@ import {
   staggerContainer,
   fadeInUp,
 } from "@/lib/animations";
+import { imgSrc } from "@/lib/config";
 import { config } from "@/lib/config";
 import TextReveal from "@/components/ui/TextReveal";
 
@@ -39,7 +40,7 @@ export default function Sobre() {
             className="flex-shrink-0 w-full max-w-[300px] lg:max-w-[360px] mx-auto lg:mx-0"
           >
             <Image
-              src="/images/hero/ellen-pessoa-sobre.jpg"
+              src={imgSrc("/images/hero/ellen-pessoa-sobre.jpg")}
               alt="Ellen Pessoa, Nutricionista"
               width={360}
               height={440}
@@ -96,7 +97,7 @@ export default function Sobre() {
                   className="flex items-center gap-3"
                 >
                   <Image
-                    src={`/images/icons/${cred.icone}.svg`}
+                    src={imgSrc(`/images/icons/${cred.icone}.svg`)}
                     alt=""
                     width={24}
                     height={24}

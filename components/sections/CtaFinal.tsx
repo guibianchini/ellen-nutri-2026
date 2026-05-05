@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInLeft, fadeInRight } from "@/lib/animations";
-import { config, getWhatsAppLink } from "@/lib/config";
+import { config, getWhatsAppLink, imgSrc } from "@/lib/config";
 
 export default function CtaFinal() {
   return (
@@ -54,7 +54,7 @@ export default function CtaFinal() {
               whileTap={{ scale: 0.98 }}
             >
               <Image
-                src="/images/icons/icon-whatsapp-brown.svg"
+                src={imgSrc("/images/icons/icon-whatsapp-brown.svg")}
                 alt=""
                 width={20}
                 height={20}
@@ -73,7 +73,7 @@ export default function CtaFinal() {
             className="flex-shrink-0"
           >
             <Image
-              src="/images/cta/ellen-pessoa-cta.jpg"
+              src={imgSrc("/images/cta/ellen-pessoa-cta.jpg")}
               alt="Ellen Pessoa"
               width={440}
               height={500}
