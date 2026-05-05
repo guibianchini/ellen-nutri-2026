@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    root: __dirname,
-  },
+  output: "export", // gera pasta /out com HTML estático
+  images: { unoptimized: true }, // Next Image não roda em CDN estático
 };
 
 export default nextConfig;
