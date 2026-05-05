@@ -59,8 +59,7 @@ export default function Instagram() {
           </p>
         </motion.div>
 
-        {/* Posts grid */}
-        <motion.div
+        {/* <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -101,7 +100,7 @@ export default function Instagram() {
               </blockquote>
             </motion.div>
           ))}
-        </motion.div>
+        </motion.div> */}
 
         {/* CTA */}
         <motion.div
