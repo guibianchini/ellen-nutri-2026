@@ -2,18 +2,18 @@ name: Deploy Next.js → GitHub Pages
 
 on:
   push:
-    branches: [master]   # troque para a branch que quiser disparar o deploy
-  workflow_dispatch:     # permite rodar manualmente pelo GitHub
+    branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Evita deploys paralelos; cancela o anterior se houver novo push
+# Permite apenas um deploy por vez; NÃO cancela deploys em andamento
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -33,20 +33,31 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Injeta automaticamente basePath e assetPrefix no next.config
+          # com base na URL do GitHub Pages (vazio se houver domínio customizado via CNAME)
+          static_site_generator: next
+
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm build
-        env:
-          # Deixe vazio quando houver domínio customizado (CNAME).
-          # Defina como /nome-do-repo para deploy em subpath do github.io
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: out   # pasta gerada pelo next build com output: 'export'
+          path: out
 
   deploy:
     needs: build
@@ -57,4 +68,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
