@@ -41,12 +41,9 @@ jobs:
           cache: pnpm
 
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
         with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          #
-          # You may remove this line if you want to manage the configuration yourself.
           static_site_generator: next
 
       - name: Restore cache
@@ -65,6 +62,10 @@ jobs:
 
       - name: Build with Next.js
         run: pnpm build
+        env:
+          # base_path vem do output do "Setup Pages" (ex: /ellen-nutri-2026-temp).
+          # Fica vazio quando o repo tem domínio customizado via CNAME.
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
