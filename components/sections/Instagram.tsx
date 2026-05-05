@@ -39,7 +39,7 @@ export default function Instagram() {
     <section
       ref={sectionRef}
       id="instagram"
-      className="section bg-bege-claro"
+      className="section bg-bege-claro overflow-x-hidden"
       aria-labelledby="instagram-titulo"
     >
       <div className="container">
@@ -72,13 +72,13 @@ export default function Instagram() {
               key={post.id}
               variants={fadeInUp}
               whileHover={{ y: -4 }}
-              className="bg-white rounded-xl overflow-hidden shadow-card transition-shadow duration-300 hover:shadow-card-hover"
+              className="bg-white rounded-xl overflow-hidden shadow-card transition-shadow duration-300 hover:shadow-card-hover w-full min-w-0"
             >
               <blockquote
                 className="instagram-media w-full m-0 rounded-none border-0"
                 data-instgrm-permalink={post.url}
                 data-instgrm-version="14"
-                style={{ maxWidth: "100%", minWidth: "unset", width: "100%" }}
+                style={{ maxWidth: "100%", minWidth: "0", width: "100%" }}
               >
                 <a
                   href={post.url}
