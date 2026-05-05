@@ -13,19 +13,6 @@ export default function ComoFunciona() {
       className="section bg-bege-medio relative overflow-hidden"
       aria-labelledby="como-funciona-titulo"
     >
-      {/* Logo pattern texture */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: "url('/images/logo/ellen-logo-minimo.webp')",
-          backgroundRepeat: "repeat",
-          backgroundSize: "100px 100px",
-          opacity: 0.04,
-          mixBlendMode: "multiply",
-        }}
-      />
-
       <div className="container relative">
         {/* Header */}
         <div className="section__header">
