@@ -56,8 +56,13 @@ body {
   color: #2c2420;
   font-family: var(--font-sans);
   line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main > section {
+  scroll-margin-top: 88px;
 }
 
 /* ─── Container helper ─── */

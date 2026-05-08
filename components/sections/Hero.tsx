@@ -25,15 +25,6 @@ export default function Hero() {
   });
   const imageY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
-  if (!mounted) {
-    return (
-      <section
-        className="relative min-h-screen flex items-center bg-bege-claro overflow-hidden pt-[72px]"
-        aria-label="Apresentação"
-      />
-    );
-  }
-
   return (
     <section
       ref={ref}
@@ -41,18 +32,8 @@ export default function Hero() {
       className="relative min-h-screen flex items-center bg-bege-claro overflow-hidden pt-[72px]"
       aria-label="Apresentação"
     >
-      {/* Decorative gradient */}
-      <div
-        className="absolute top-[-100px] right-[-100px] w-[500px] h-[500px] rounded-full pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(161,114,106,0.12) 0%, transparent 70%)",
-        }}
-      />
-
       <div className="container py-16 lg:py-24">
-        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Content */}
           <div className="flex-1 text-center lg:text-left">
             <motion.h1
@@ -151,14 +132,6 @@ export default function Hero() {
             style={{ y: imageY }}
           >
             <div className="relative w-[280px] sm:w-[360px] lg:w-[420px] xl:w-[460px]">
-              <div
-                className="absolute inset-0 rounded-2xl"
-                aria-hidden="true"
-                style={{
-                  background:
-                    "radial-gradient(circle at 60% 40%, rgba(212,181,168,0.35) 0%, transparent 70%)",
-                }}
-              />
               <Image
                 src="/images/hero/ellen-pessoa-hero.jpg"
                 alt="Ellen Pessoa, Nutricionista"

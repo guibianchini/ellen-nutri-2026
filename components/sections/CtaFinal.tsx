@@ -12,22 +12,8 @@ export default function CtaFinal() {
       className="section relative bg-marrom-chocolate overflow-hidden"
       aria-labelledby="cta-final-titulo"
     >
-      {/* Decorative radial watermark */}
-      <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        aria-hidden="true"
-      >
-        <div
-          className="w-[600px] h-[600px] rounded-full opacity-10"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(212,181,168,0.8) 0%, transparent 70%)",
-          }}
-        />
-      </div>
-
       <div className="container relative z-10">
-        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Content */}
           <motion.div
             variants={fadeInLeft}

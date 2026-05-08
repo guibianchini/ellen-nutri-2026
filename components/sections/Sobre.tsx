@@ -18,16 +18,6 @@ export default function Sobre() {
       className="section relative bg-bege-medio overflow-hidden"
       aria-labelledby="sobre-titulo"
     >
-      {/* Decorative radial */}
-      <div
-        className="absolute top-0 right-0 w-[400px] h-[400px] pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(161,114,106,0.1) 0%, transparent 70%)",
-        }}
-      />
-
       <div className="container relative">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Image */}
@@ -36,7 +26,7 @@ export default function Sobre() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
-            className="flex-shrink-0 w-full max-w-[300px] lg:max-w-[360px] mx-auto lg:mx-0"
+            className="order-2 lg:order-1 flex-shrink-0 w-full max-w-[300px] lg:max-w-[360px] mx-auto lg:mx-0"
           >
             <Image
               src="/images/hero/ellen-pessoa-sobre.jpg"
@@ -54,7 +44,7 @@ export default function Sobre() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
-            className="flex-1"
+            className="order-1 lg:order-2 flex-1"
           >
             <TextReveal
               id="sobre-titulo"

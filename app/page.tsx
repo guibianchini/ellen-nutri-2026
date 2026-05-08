@@ -20,8 +20,8 @@ export default function Home() {
         <ComoFunciona />
         <Planos />
         <Depoimentos />
-        <Instagram />
         <CtaFinal />
+        <Instagram />
       </main>
       <Footer />
     </>
