@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { config } from "@/lib/config";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,65 +10,132 @@ const inter = Inter({
   display: "swap",
 });
 
-const BASE_URL = "https://ellenpessoanutri.com.br";
+const SITE_URL = config.urls.site.replace(/\/$/, "");
+const SITE_NAME = "Ellen Pessoa Nutricionista";
+const SITE_TITLE = config.seo.titulo;
+const SITE_DESCRIPTION = config.seo.descricao;
+const THEME_COLOR = "#5d4037";
+const OG_IMAGE = "/images/hero/ellen-pessoa-hero.jpg";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: THEME_COLOR,
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
-  title:
-    "Ellen Pessoa | Nutricionista Palmas - Emagrecimento e Performance na Corrida",
-  description:
-    "Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.",
-  keywords:
-    "nutricionista palmas, nutricionista emagrecimento, nutrição para corredores, performance na corrida, nutricionista esportiva, nutricionista online, emagrecimento saudável",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "nutricionista Palmas",
+    "nutricionista emagrecimento",
+    "nutrição para corredores",
+    "performance na corrida",
+    "nutricionista esportiva",
+    "nutricionista online",
+    "emagrecimento saudável",
+  ],
   authors: [{ name: "Ellen Pessoa" }],
-  alternates: { canonical: BASE_URL },
+  creator: "Ellen Pessoa",
+  publisher: SITE_NAME,
+  alternates: { canonical: SITE_URL },
+  manifest: "/manifest.json",
   openGraph: {
     type: "website",
-    url: BASE_URL,
-    title:
-      "Ellen Pessoa | Nutricionista Palmas - Emagrecimento e Performance na Corrida",
-    description:
-      "Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.",
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: `${BASE_URL}/images/hero/ellen-pessoa-hero.jpg`,
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Ellen Pessoa Nutricionista",
+        alt: SITE_NAME,
       },
     ],
     locale: "pt_BR",
-    siteName: "Ellen Pessoa Nutricionista",
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Ellen Pessoa | Nutricionista Palmas - Emagrecimento e Performance na Corrida",
-    description:
-      "Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.",
-    images: [`${BASE_URL}/images/hero/ellen-pessoa-hero.jpg`],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "any" },
       {
-        url: "/images/icons/favicon-16x16.png",
+        url: "/favicon-16x16.png",
         sizes: "16x16",
         type: "image/png",
       },
       {
-        url: "/images/icons/favicon-32x32.png",
+        url: "/favicon-32x32.png",
         sizes: "32x32",
         type: "image/png",
       },
+      {
+        url: "/favicon-48x48.png",
+        sizes: "48x48",
+        type: "image/png",
+      },
+      {
+        url: "/favicon-96x96.png",
+        sizes: "96x96",
+        type: "image/png",
+      },
+      {
+        url: "/favicon-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
     ],
-    apple: "/images/icons/apple-touch-icon.png",
+    shortcut: "/favicon.ico",
+    apple: [
+      {
+        url: "/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+      {
+        url: "/apple-touch-icon-167x167.png",
+        sizes: "167x167",
+        type: "image/png",
+      },
+      {
+        url: "/apple-touch-icon-152x152.png",
+        sizes: "152x152",
+        type: "image/png",
+      },
+      {
+        url: "/apple-touch-icon-120x120.png",
+        sizes: "120x120",
+        type: "image/png",
+      },
+    ],
   },
   other: {
     "geo.region": "BR-TO",
     "geo.placename": "Palmas, Tocantins",
     "geo.position": "-10.2491;-48.3243",
     ICBM: "-10.2491, -48.3243",
+    "msapplication-TileColor": THEME_COLOR,
+    "msapplication-TileImage": "/mstile-150x150.png",
+    "msapplication-config": "/browserconfig.xml",
   },
 };
 
@@ -76,13 +144,13 @@ const jsonLd = {
   "@graph": [
     {
       "@type": ["LocalBusiness", "HealthAndBeautyBusiness"],
-      "@id": `${BASE_URL}/#business`,
+      "@id": `${SITE_URL}/#business`,
       name: "Ellen Pessoa Nutricionista",
-      url: BASE_URL,
+      url: SITE_URL,
       telephone: "+5563999437922",
       email: "ellenp.nutri@gmail.com",
-      image: `${BASE_URL}/images/hero/ellen-pessoa-hero.jpg`,
-      logo: `${BASE_URL}/images/logo/ellenpessoa-nutri.svg`,
+      image: `${SITE_URL}/images/hero/ellen-pessoa-hero.jpg`,
+      logo: `${SITE_URL}/images/logo/ellenpessoa-nutri.svg`,
       description:
         "Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.",
       address: {
@@ -206,13 +274,13 @@ const jsonLd = {
     },
     {
       "@type": "Person",
-      "@id": `${BASE_URL}/#ellen`,
+      "@id": `${SITE_URL}/#ellen`,
       name: "Ellen Pessoa",
       jobTitle: "Nutricionista",
       description:
         "Nutricionista especializada em emagrecimento, nutrição esportiva e obesidade. CRN1 23095. Atendimento em Palmas/TO e online.",
-      url: BASE_URL,
-      image: `${BASE_URL}/images/hero/ellen-pessoa-hero.jpg`,
+      url: SITE_URL,
+      image: `${SITE_URL}/images/hero/ellen-pessoa-hero.jpg`,
       alumniOf: [
         {
           "@type": "CollegeOrUniversity",
@@ -239,17 +307,17 @@ const jsonLd = {
           name: "Conselho Federal de Nutricionistas",
         },
       },
-      worksFor: { "@id": `${BASE_URL}/#business` },
+      worksFor: { "@id": `${SITE_URL}/#business` },
       sameAs: ["https://www.instagram.com/ellenpessoa.nutri"],
     },
     {
       "@type": "WebSite",
-      "@id": `${BASE_URL}/#website`,
-      url: BASE_URL,
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "Ellen Pessoa Nutricionista",
       description:
         "Nutricionista especializada em emagrecimento e nutrição esportiva em Palmas/TO",
-      publisher: { "@id": `${BASE_URL}/#business` },
+      publisher: { "@id": `${SITE_URL}/#business` },
     },
   ],
 };
@@ -262,7 +330,6 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
-        <meta name="theme-color" content="#5d4037" />
         <link
           rel="preload"
           as="image"
