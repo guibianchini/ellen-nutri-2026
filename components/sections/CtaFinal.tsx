@@ -59,7 +59,7 @@ export default function CtaFinal() {
             className="flex-shrink-0"
           >
             <Image
-              src="/images/cta/ellen-pessoa-cta.jpg"
+              src="/images/cta/ellen-pessoa-cta.webp"
               alt="Ellen Pessoa"
               width={440}
               height={500}

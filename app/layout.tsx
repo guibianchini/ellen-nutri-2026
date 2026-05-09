@@ -15,7 +15,7 @@ const SITE_NAME = "Ellen Pessoa Nutricionista";
 const SITE_TITLE = config.seo.titulo;
 const SITE_DESCRIPTION = config.seo.descricao;
 const THEME_COLOR = "#5d4037";
-const OG_IMAGE = "/images/hero/ellen-pessoa-hero.jpg";
+const OG_IMAGE = "/images/hero/ellen-pessoa-hero.webp";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -149,7 +149,7 @@ const jsonLd = {
       url: SITE_URL,
       telephone: "+5563999437922",
       email: "ellenp.nutri@gmail.com",
-      image: `${SITE_URL}/images/hero/ellen-pessoa-hero.jpg`,
+      image: `${SITE_URL}/images/hero/ellen-pessoa-hero.webp`,
       logo: `${SITE_URL}/images/logo/ellenpessoa-nutri.svg`,
       description:
         "Nutricionista especializada em emagrecimento e nutrição esportiva. Planejamento individualizado com acompanhamento próximo. Atendimento presencial em Palmas/TO e online.",
@@ -280,7 +280,7 @@ const jsonLd = {
       description:
         "Nutricionista especializada em emagrecimento, nutrição esportiva e obesidade. CRN1 23095. Atendimento em Palmas/TO e online.",
       url: SITE_URL,
-      image: `${SITE_URL}/images/hero/ellen-pessoa-hero.jpg`,
+      image: `${SITE_URL}/images/hero/ellen-pessoa-hero.webp`,
       alumniOf: [
         {
           "@type": "CollegeOrUniversity",
@@ -333,7 +333,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/hero/ellen-pessoa-hero.jpg"
+          href="/images/hero/ellen-pessoa-hero.webp"
           fetchPriority="high"
         />
         <script

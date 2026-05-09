@@ -133,7 +133,7 @@ export default function Hero() {
           >
             <div className="relative w-[280px] sm:w-[360px] lg:w-[420px] xl:w-[460px]">
               <Image
-                src="/images/hero/ellen-pessoa-hero.jpg"
+                src="/images/hero/ellen-pessoa-hero.webp"
                 alt="Ellen Pessoa, Nutricionista"
                 width={460}
                 height={560}

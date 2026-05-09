@@ -29,7 +29,7 @@ export default function Sobre() {
             className="order-2 lg:order-1 flex-shrink-0 w-full max-w-[300px] lg:max-w-[360px] mx-auto lg:mx-0"
           >
             <Image
-              src="/images/hero/ellen-pessoa-sobre.jpg"
+              src="/images/hero/ellen-pessoa-sobre.webp"
               alt="Ellen Pessoa, Nutricionista"
               width={360}
               height={440}
